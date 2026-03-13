@@ -1,0 +1,760 @@
+* {
+    padding: 0;
+    margin: 0;
+    user-select: auto;
+}
+
+button {
+    all: unset;
+    cursor:pointer;
+}
+
+ul {
+    list-style-type: none;
+}
+
+a {
+    color: unset;
+    text-decoration: none;
+}
+
+img {
+    user-select: none;
+}
+
+header {
+    position: static;
+    width: 100%;
+    box-sizing: border-box;
+    top: 0;
+    left: 0;
+    padding: 1.5rem 2rem;
+    background-color: #444444;
+    z-index: 2;
+}
+
+.header-nav {
+    padding: 1rem;
+    background-color: #f1f1f1;
+}
+
+.nav-ulist {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+/*Element de Menu*/
+.ulist-elem1 {
+    display: flex;
+    align-items: center;
+    padding: 0.2rem 0.2rem;
+    border-radius: 4px;
+    background-color: transparent;
+}
+
+.ulist-elem1:hover {
+    background-color: #c9c9c6;
+}
+/*
+.ulist-elem1:hover .hover-box {
+    visibility: visible;
+}*/
+/*Ficar tot el hover amb boto, i hover nomes fa que es vegi background color*/
+
+.menu-lines-img {
+    width: 2rem;
+    height: 2rem;
+}
+
+.menu-lines-text {
+    font-size: 1rem;
+    font-family: 'Spectral', 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    text-transform: capitalize;
+}
+
+/*Fi element de Menu*/
+
+/*Element de Yamaha YZF-R6*/ 
+
+.title-text {
+    text-transform: uppercase;
+    color: #202020;
+    font-size: 2rem;
+    font-family: 'Spectral', 'serif';
+}
+
+/* Fi elemtent de Yamaha YZF-R6*/
+
+/* Element ancore reserva */
+
+.ulist-elem3 {
+    box-sizing: border-box;
+    width: auto; height: auto;
+    padding: 0.5rem;
+    background-color: #c9c9c6;
+    border-radius: 5%;
+}
+.ulist-elem3:hover {
+    outline: 2px solid #2563EB;
+}
+.reserva-ancore-text {
+    text-transform: uppercase;
+}
+
+/* Fi element ancore reserva */
+
+/* Fi element collage section */ 
+
+/*Main page img*/
+.main-page-img-container {
+    margin-bottom: 0.1rem;
+    position: relative;
+    width: 100%;
+    height: 83vh;
+    top: 0;
+    left: 0;
+}
+.main-page-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    object-position: center 75%;
+}
+
+.goto-abbr-section-button {
+    position: absolute;
+    bottom: 20px;
+    left: 49.5%;
+}
+
+.main-page-img-container > div {
+    position: absolute;
+    top: 10%;
+    left: 3vw;
+    opacity: 0;
+    transition: opacity 0.7s ease;
+}
+
+.main-page-img-container > div > h2 {
+    text-transform: uppercase;
+    font-size: 4rem;
+    color: #008080;
+    color:#3366cc;
+    color: #cc5500;
+    color: #800020;
+    font-weight: 900;
+    font-family: 'Spectral' sans-serif;
+}
+.main-page-img-container > div > button {
+    font-size: 1.5rem;
+    font-family: 'Spectral';
+    clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+    transform: rotate(90deg);
+    color: #f0f0f0;
+    font-weight: bold;
+    margin-left: 5rem;
+    margin-top: 1.5rem;
+    padding:  0.9rem 1.5rem;
+    border-radius: 10%;
+    background-color: #202020;
+    opacity: 0.8;
+}
+
+
+
+.page-path-common {
+    position: absolute;
+    top: 30%;
+    right: 0;
+    z-index: 100;
+    width: auto;
+    height: auto;
+    padding: 0.3rem 2rem;
+    color:#f2f2f2;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    text-transform: uppercase;
+    background-color: #202020;
+}
+.page-path-inicio {
+    clip-path: polygon(25% 0, 100% 0, 100% 100%, 0% 100%);
+}
+.page-path-sobrenosotros {
+    clip-path: polygon(10% 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+/*Fi main page img*/
+/* Contingut hover del menu */
+
+.hover-content{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    background-color: #202020;
+    border-radius: 0 5px 5px 0;
+    z-index: 3; /*Per sobre del header*/
+    transition: width 0.7s ease-out;
+}
+
+.hover-content-before {
+    width: 0;
+}
+
+.hover-content-after {
+    width: 75vw;
+    cursor: default;
+}
+
+.hover-box {
+    box-sizing: border-box;
+    padding: 2em 6em;
+    margin: 0;
+    border-radius: 5px;
+    color: black;
+    background-color: #66b3ff;
+    cursor: pointer;
+    transition: all 0.7s ease;
+}
+.close-menu{
+    position: absolute;
+    background-color: #000;
+    color: #f1f1f1;
+    padding: 0.2rem 0.4rem;
+    font-weight: bold;
+    border-radius: 2px;
+    top: 2rem;
+    right: 2rem;
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    cursor: pointer;
+}
+.close-menu-hidden {
+    display: none;
+}
+.hide-all {
+    opacity: 0;
+}
+.no-scroll {
+    overflow: hidden;
+}
+
+/* Fi contingut hover del menu */
+
+/*Abrr section */
+
+.abbr-container {
+    display: flex;
+    background-color: #1e1c3c;
+    width: 100%;
+    height: 100vh;
+}
+.abbr-subsection {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+    width: 25%;
+    height: 100%;
+    background-color: inherit;
+    font-size: calc((25vw + 100vh) / 4);
+}
+.abbr-subsection:not(:last-child) {
+    border-right: 1px solid whitesmoke;
+    
+}
+.abbr-subsection-text {
+    font-family: 'Spectral', sans-serif;
+    font-size: 0.5em;
+    -webkit-text-stroke: 4px #800020; /*8B4513 color marro*/
+    color: transparent;
+}
+.abbr-subsection:hover .abbr-subsection-text {
+    color: 	#800020;
+}
+.abbr-subsection:hover {
+    background-image: url(/IMG/fotor6.jpeg);
+    background-size: 400%;
+    background-repeat: no-repeat;
+}
+
+.abbr-subsection:first-child:hover {
+    background-position: 0% center;
+}
+.abbr-subsection:nth-child(2):hover {
+    background-position: 33.33% center;
+}
+.abbr-subsection:nth-child(3):hover {
+    background-position:  66.67% center;
+}
+.abbr-subsection:last-child:hover {
+    background-position: 100% center;
+}
+/*Fi Abrr section*/
+
+/* Hero message */
+
+.hero-message {
+    box-sizing: border-box;
+    background-color: #f8f8f7;
+    height: 80vh;
+    width: 100%;
+    display: flex;
+    padding: 2rem 0rem 2rem 2rem;
+    padding-left: 2rem ; 
+}
+
+.hero-message > div {
+    box-sizing: inherit;
+    padding-right: 2rem;
+}
+
+.hero-message > div {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 1.2rem;
+}
+
+.hero-message h3 {
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+
+.hero-message p {
+    line-height: 2rem;
+}
+
+.hero-message > img {
+    width: 50%;
+    object-fit: cover;
+
+}
+
+.hero-message button {
+    padding: 0.8rem;
+    background-color: #3366cc;
+    border-radius: 5px;
+    margin-top: 2.5rem;
+}
+
+
+
+/*Fi hero message*/
+/*Slider */
+
+.slider-container {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+.slider {
+    display: flex;
+    background-color: black;
+    width: 300%;
+    height: 75vh;
+    transition: transform 2s ease-in;
+}
+
+.slider > img { 
+    width: 33.34%;
+    display:block;
+    object-fit: cover;
+}
+
+
+
+/*Fi slider */
+
+/* Galeria */
+
+.galery-section {
+    display: grid;
+    background-color: #800020;
+    padding: 4rem 4rem;
+    grid-template-columns: repeat(3, minmax(150px, 1fr));
+    gap: 64px;
+}
+
+.galery-section > img {
+    border-radius: 5px;
+    box-shadow: 0px 0px 30px #000;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.galery-section > img:hover {
+    transform: scale(1.05);
+}
+
+/* Fi galeria*/
+
+/*Sobre nosotros*/
+/* About us first section */ 
+
+.aboutus-first-section {
+    box-sizing: border-box;
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: auto;
+    background-color: #f8f8f7;
+    margin: 7.5% 0;
+}
+
+.aboutus-first-section > img {
+    width: 65%;
+    object-fit: cover;
+    clip-path: polygon(0 0, 100% 0, 50%  100%, 0 100%);
+}
+
+.aboutus-second-section {
+    display: flex;
+    position: relative;
+    margin-bottom: 15%;
+    flex-direction: row;
+    width: 100%;
+    height: auto;
+    background-color: #f8f8f7;
+    /*margin-top: 5rem;*/
+}
+
+.aboutus-second-section > img {
+    width: 65%;
+    clip-path: polygon(50% 0, 100% 0, 100%  100%, 0 100%);
+}
+
+.au-text-section {
+    display: flex;
+    flex-grow: 1;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0 1rem;
+}
+.au-text-right {
+    text-align: start;
+}
+
+.au-text-left {
+    text-align: end;
+}
+
+.au-text-section > div > h2 {
+    text-transform: uppercase;
+    font-size: 1rem;
+    line-height: 2rem;
+    font-family:'Lucida Sans';
+}
+
+.au-text-section > div > p {
+    font-size:1rem;
+    font-family: 'Spectral';
+}
+
+.custom-border-common {
+    position: absolute;
+    top: -15%; 
+    left: 0;
+    width: 100%;
+    height: 130%;
+    z-index: -1;
+    background-color: #f8f8f7;
+}
+
+.custom-border-first {
+    clip-path: polygon(50% 0, 100% 0, 100% 100%, 15% 100%);
+}
+
+.custom-border-second {
+    clip-path: polygon(0 0, 50% 0, 85% 100%, 0 100%);
+}
+
+/* Fi about us first section*/
+
+/* Blog articles section */ 
+
+.blog-articles-section {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    margin-bottom: 5rem;
+}
+
+.blog-articles-section > article:first-child {
+    display: flex;
+    position: relative;
+    padding: 0 3rem;
+    margin-bottom: 10rem;
+    align-items: center;
+}
+
+.blog-articles-section > article:first-child > img {
+    width: 50%;
+    margin-right: 5rem;
+}
+
+.blog-articles-section h3 {
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+
+.blog-articles-section p {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+/* Fi blog articles section*/
+
+
+
+
+/*General footer*/
+
+footer {
+    display: flex;
+    flex-direction: row;
+    padding: 2rem 7rem 5rem 7rem;
+    background-color: #f2f2f2;
+    justify-content: space-between;
+}
+footer h3 {
+    font-weight: normal;
+    color: #696969;
+    font-family: 'Segoe UI', Tahoma;
+    font-size: 1rem;
+    line-height: 2rem;
+    text-transform: capitalize;
+}
+
+footer a {
+    text-transform: capitalize;
+    line-height: 2rem;
+    font-family: 'Segoe UI', Tahoma;
+    font-size: 0.8rem;
+    color: #616161;
+    transition: underline 1s ease;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/*FI General footer*/
+
+
+/* Media queries */
+
+
+
+@media (max-width: 650px) {
+    html {
+        font-size: 8px;
+    }
+    .main-page-img-container {
+        height: 92vh;
+    }
+    .hover-content-after {
+        width: 100vw;
+    }
+    .galery-section {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+    /* Abbr responsive */
+    .abbr-container {
+        flex-direction: column;
+        height:auto;
+    }
+    .abbr-subsection {
+        width: 100%;
+        height: 50vh;
+        border-bottom: 1px solid whitesmoke;
+    }
+    .abbr-subsection:first-child:hover {
+        background-size: cover;
+        background-position: center;
+    }
+    .abbr-subsection:nth-child(2):hover {
+        background-size: cover;
+        background-position: center;
+    }
+    .abbr-subsection:nth-child(3):hover {
+        background-size: cover;
+        background-position: center;
+    }
+    .abbr-subsection:last-child:hover {
+        background-size: cover;
+        background-position: center;
+    }
+    /*Fi abbr responsive */
+    /* Sobre nosotros responsive */
+
+    .aboutus-first-section {
+        flex-direction: column;
+        width: auto;
+        height: auto;
+        background-color: #f8f8f7;
+        margin: 10.9rem 2rem;
+    }
+
+    .aboutus-first-section > img {
+        width: 100%;
+        object-fit: cover;
+        clip-path: none;
+    }
+    .aboutus-second-section {
+        width: auto;
+        flex-direction: column-reverse;
+        background-color: #f8f8f7;
+        margin: 5rem 2rem;
+    }
+
+    .aboutus-second-section > img {
+        width: 100%;
+        clip-path: none;
+    }
+
+    .au-text-section {
+        display: block;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        margin: 1rem 1rem;
+    }
+    .au-text-right {
+        text-align: start;
+    }
+
+    .au-text-left {
+        text-align: start ;
+    }
+
+    .custom-border-common {
+        display: none;
+    }
+    .custom-border-first {
+        clip-path: none;
+    }
+    .custom-border-second {
+        clip-path: none;
+    }
+
+    /*Fi sobre nosotros responsive */
+}
+
+@media (max-width: 1000px) {
+    .page-path-common {
+        display: none;
+    }
+}
+
+
+
+
+
+/* Slider */
+.slider {
+    position: relative;
+    width: 100%;
+    height: 83vh;
+    background-color: #800020;
+    overflow: hidden;
+}
+.slider-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.box0 {
+    background-image: url(/IMG/fotor6_2.jpg);
+}
+.box1 {
+    background-image: url(/IMG/fotor6.jpeg);
+}
+.box2 {
+    background-image: url(/IMG/fotor6_3.jpeg);
+}
+
+.lateral-box {
+    border-radius: 5px;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    height: 50%;
+    width: 30%;
+    transition: 
+        transform 0.4s ease-in-out,
+        left 2s ease,
+        right 2s ease;
+}
+.middle-box {
+    position: relative;
+    border-radius: 5px;
+    width: 30%;
+    height: 50%;
+    z-index: 1;
+    background-color: #cc5500;
+    transition: 
+        transform 0.7s ease-in-out;
+}
+.middle-inner-box {
+    background-size: cover;
+    background-image: inherit;
+    background-position: center center;
+    background-repeat: no-repeat;
+    border-radius: 5px;
+    position: absolute;
+    top: -25%;
+    left: -25%;
+    width: 150%;
+    height: 150%;
+    transition: 
+        transform 0.7s ease-in-out, 
+        left 2s ease, 
+        top 2s ease;
+}
+.slide-right-button {
+    position: absolute;
+    top: 50%;
+    right: 0.5%;
+    width: 2rem;
+    height: 2rem;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bolder;
+    background-color: #c9c9c6;
+    border-radius: 50%;
+    text-align: center;
+}
+
+.slide-left-button {
+    position: absolute;
+    top: 50%;
+    left: 0.5%;
+    width: 2rem;
+    height: 2rem;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bolder;
+    background: #c9c9c6;
+    border-radius: 50%;
+    text-align: center;
+}
+.galeria-reference {
+    position: absolute;
+    left: 47.5%;
+    bottom: 1rem;
+    text-transform: capitalize;
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+.galeria-reference:hover {
+    text-decoration: underline;
+}
+/* Fi Slider */

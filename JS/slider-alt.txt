@@ -1,0 +1,237 @@
+/* Slider loquisimo */ // falta acabarlo
+/*
+
+const slide_right_button = document.querySelector('.slide-right-button');
+const slide_left_button = document.querySelector('.slide-left-button');
+let index = 0;
+let leftBox = 0, middleBox = 1, rightBox = 2; // 0 1 2 respectivament  // middleBox % 3
+let isTransitioning = false;
+slide_right_button.addEventListener('click', () => {
+  if(isTransitioning) return;
+  isTransitioning = true;
+  setTimeout (() => {
+    isTransitioning = false;
+  }, 700);
+  if (--leftBox < 0) leftBox = 2;
+  if (--middleBox < 0) middleBox = 2;
+  if (--rightBox < 0) rightBox = 2;
+  //console.log("Left: " + leftBox + " Center: " + middleBox + " Right: " + rightBox);
+  document.querySelectorAll('.slider-inner > div').forEach (box => {
+    if (box === document.querySelector('.box' + leftBox)) {
+      box.style.opacity = '1';
+      const speed = box.style.transition;
+      box.style.transform = "translateX(" + ((2-leftBox)*100 + 150) + "%)";
+      setTimeout(() => {
+        box.style.opacity = "0";
+      }, 400);
+
+      setTimeout(() => {
+        box.style.transition = "transform 1ms ease-in-out";
+      }, 400);
+
+      setTimeout(() => {
+        box.style.transform = "translateX(" + (leftBox*-100 - 150) + "%)";
+      }, 400);
+      
+      setTimeout(() => {
+        box.style.transition = "transform 0.4s ease-in-out";
+      }, 500);
+
+      setTimeout (() => {
+        box.style.opacity = "1";
+      }, 500);
+
+      setTimeout (() => {
+        box.style.transform = "translateX(" + (leftBox*-100) + "%)";
+      },500);
+      
+      setTimeout (() => {
+        box.style.transition = speed;
+      },600);
+      
+
+    } else if (box === document.querySelector('.box' + rightBox)) {
+      box.style.transform = "translateX(" + ((2-rightBox)*100) + "%)";
+    } else {
+      // Middle box
+      box.style.transform = "translateX(" + (1-middleBox)*100 + "%)";
+    }
+  });
+  // Middle box
+  let midSelector = document.querySelector('.box' + middleBox);
+  let midInSelector = document.querySelector('.box' + middleBox + ' > div');
+  midSelector.classList.replace("lateral-box", "middle-box");
+  midInSelector.classList.toggle("middle-inner-box");
+  // Right box
+  console.log(rightBox);
+  let rightSelector = document.querySelector('.box' + rightBox);
+  let rightInSelector = document.querySelector('.box' + rightBox + ' > div');
+  console.log(rightSelector);
+  console.log(rightInSelector);
+  rightSelector.classList.replace("middle-box", "lateral-box");
+  rightInSelector.classList.toggle("middle-inner-box");
+});
+
+slide_left_button.addEventListener('click', () => {
+  if(isTransitioning) return;
+  isTransitioning = true;
+  setTimeout (() => {
+    isTransitioning = false;
+  }, 700);
+  leftBox = (leftBox + 1) % 3;
+  middleBox = (middleBox + 1) % 3;
+  rightBox = (rightBox + 1) % 3;
+  //console.log("Left: " + leftBox + " Center: " + middleBox + " Right: " + rightBox);
+  document.querySelectorAll('.slider-inner > div').forEach (box => {
+    if (box === document.querySelector('.box' + leftBox)) {
+      box.style.transform = "translateX(" + leftBox*-100 + "%)";
+    } else if (box === document.querySelector('.box' + rightBox)) {
+      box.style.opacity = '1';
+      const speed = box.style.transition;
+      box.style.transform = "translateX(" + (rightBox*-100 - 150) + "%)";
+      setTimeout(() => {
+        box.style.opacity = "0";
+      }, 400);
+
+      setTimeout(() => {
+        box.style.transition = "transform 1ms ease-in-out";
+      }, 400);
+
+      setTimeout(() => {
+        box.style.transform = "translateX(" + ((2-rightBox)*100 + 150) + "%)";
+      }, 400);
+      
+      setTimeout(() => {
+        box.style.transition = "transform 0.4s ease-in-out";
+      }, 500);
+
+      setTimeout (() => {
+        box.style.opacity = "1";
+      }, 500);
+
+      setTimeout (() => {
+        box.style.transform = "translateX(" + ((2-rightBox)*100) + "%)";
+      },500);
+      
+      setTimeout (() => {
+        box.style.transition = speed;
+      },600);
+    } else {
+      // Middle box
+      box.style.transform = "translateX(" + (1-middleBox)*100 + "%)";
+    }
+  });
+  // Middle box
+  let midSelector = document.querySelector('.box' + middleBox);
+  let midInSelector = document.querySelector('.box' + middleBox + ' > div');
+  midSelector.classList.replace("lateral-box", "middle-box");
+  midInSelector.classList.toggle("middle-inner-box");
+  // Left box
+  let leftSelector = document.querySelector('.box' + leftBox);
+  let leftInSelector = document.querySelector('.box' + leftBox + ' > div');
+  leftSelector.classList.replace("middle-box", "lateral-box");
+  leftInSelector.classList.toggle("middle-inner-box");
+});
+/* Fi slider loquisimo */
+
+
+/* Slider */
+.slider {
+    position: relative;
+    width: 100%;
+    height: 83vh;
+    background-color: #800020;
+    overflow: hidden;
+}
+.slider-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.box0 {
+    background-image: url(/IMG/fotor6_2.jpg);
+}
+.box1 {
+    background-image: url(/IMG/fotor6.jpeg);
+}
+.box2 {
+    background-image: url(/IMG/fotor6_3.jpeg);
+}
+
+.lateral-box {
+    border-radius: 5px;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    height: 50%;
+    width: 30%;
+    transition: 
+        transform 0.4s ease-in-out,
+        left 2s ease,
+        right 2s ease;
+}
+.middle-box {
+    position: relative;
+    border-radius: 5px;
+    width: 30%;
+    height: 50%;
+    z-index: 1;
+    background-color: #cc5500;
+    transition: 
+        transform 0.7s ease-in-out;
+}
+.middle-inner-box {
+    background-size: cover;
+    background-image: inherit;
+    background-position: center center;
+    background-repeat: no-repeat;
+    border-radius: 5px;
+    position: absolute;
+    top: -25%;
+    left: -25%;
+    width: 150%;
+    height: 150%;
+    transition: 
+        transform 0.7s ease-in-out, 
+        left 2s ease, 
+        top 2s ease;
+}
+.slide-right-button {
+    position: absolute;
+    top: 50%;
+    right: 0.5%;
+    width: 2rem;
+    height: 2rem;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bolder;
+    background-color: #c9c9c6;
+    border-radius: 50%;
+    text-align: center;
+}
+
+.slide-left-button {
+    position: absolute;
+    top: 50%;
+    left: 0.5%;
+    width: 2rem;
+    height: 2rem;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bolder;
+    background: #c9c9c6;
+    border-radius: 50%;
+    text-align: center;
+}
+.galeria-reference {
+    position: absolute;
+    left: 47.5%;
+    bottom: 1rem;
+    text-transform: capitalize;
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+.galeria-reference:hover {
+    text-decoration: underline;
+}
+/* Fi Slider */
